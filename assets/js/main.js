@@ -16,3 +16,13 @@ if (formulir) {
   });
 }
 
+// Tombol magnetik (anggota C)
+if (gerak && mouse) {
+  document.querySelectorAll('.tombol').forEach((tombol) => {
+    tombol.addEventListener('pointermove', (e) => {
+      const r = tombol.getBoundingClientRect();
+      tombol.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.4}px)`;
+    });
+    tombol.addEventListener('pointerleave', () => { tombol.style.transform = ''; });
+  });
+}
