@@ -30,6 +30,25 @@ if ($('#jadwal')) {
     .forEach((d) => $('#jadwal').append(buat('li', `${d.tanggal}: ${d.buku}, ${d.nama}`, 'list-group-item')));
 }
 
+// Laporan (anggota B)
+if ($('#rekap')) {
+  const rekap = () => {
+    const hasil = [...new Set(data.map((d) => d.buku))].map((buku) => {
+      const milik = data.filter((d) => d.buku === buku);
+      const keluar = milik.filter((d) => d.status === 'Dipinjam' || d.status === 'Terlambat').reduce((n, d) => n + d.eksemplar, 0);
+      return { buku, keluar, pesan: milik.length, eksemplar: milik.reduce((n, d) => n + d.eksemplar, 0) };
+    });
+    hasil.sort((a, b) => $('#urut').value === 'eksemplar' ? b.eksemplar - a.eksemplar : a.buku.localeCompare(b.buku));
+    $('#rekap').replaceChildren(...hasil.map((h) => {
+      const tr = document.createElement('tr');
+      tr.append(buat('td', h.buku), buat('td', h.pesan), buat('td', h.eksemplar), buat('td', stok[h.buku] - h.keluar));
+      return tr;
+    }));
+  };
+  $('#urut').addEventListener('change', rekap);
+  rekap();
+}
+
 // Halaman data (anggota C)
 if ($('#baris')) {
   const warna = { Dipesan: 'warning', Dipinjam: 'primary', Dikembalikan: 'success', Terlambat: 'danger' };
