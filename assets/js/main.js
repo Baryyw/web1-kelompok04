@@ -35,6 +35,15 @@ if (bingkai && gerak) {
   }, { passive: true });
 }
 
+// Filter galeri (anggota B)
+const tombolFilter = document.querySelectorAll('[data-filter]');
+tombolFilter.forEach((tombol) => tombol.addEventListener('click', () => {
+  tombolFilter.forEach((t) => t.setAttribute('aria-pressed', t === tombol));
+  document.querySelectorAll('[data-jenis]').forEach((kartu) => {
+    kartu.hidden = tombol.dataset.filter !== 'semua' && kartu.dataset.jenis !== tombol.dataset.filter;
+  });
+}));
+
 // Validasi formulir (anggota C)
 const formulir = document.querySelector('#formulir');
 if (formulir) {
