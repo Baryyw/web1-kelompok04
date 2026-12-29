@@ -21,3 +21,11 @@ main > section { margin-block: 5rem; }
 h1, h2, h3 { font-family: var(--judul); line-height: 1.08; letter-spacing: -.02em; color: var(--tinta); }
 h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); margin: .5em 0 .3em; }
 h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+/* Tabel dan formulir */
+.gulir, form { padding: 1.5rem; border-radius: 1.5rem; background: rgba(255,255,255,.7); border: 1px solid #fff; box-shadow: 0 16px 40px rgba(14,34,51,.1); }
+.gulir { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .8rem; border-bottom: 1px dashed #a79cc4; text-align: left; }
+form { display: flex; flex-direction: column; max-width: 34rem; }
+input, select { padding: .75rem 1rem; border: 1px solid #776c99; border-radius: .8rem; background: #fff; font: inherit; }
+.galat { min-height: 1.6rem; color: #a00020; }
