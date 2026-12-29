@@ -1,0 +1,9 @@
+/* Variabel */
+:root { --tinta: #0e2233; --magenta: #b5452f; --kunyit: #f2b134; --toska: #0f8b7d; --latar: #f5f2fb; --teks: #1d1633; --font: system-ui, sans-serif; --judul: "Bricolage Grotesque", system-ui, sans-serif; }
+/* Dasar */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font); line-height: 1.65; color: var(--teks); background: radial-gradient(60rem 40rem at 100% 0, #ffd9e8, transparent 60%), radial-gradient(50rem 40rem at 0 45%, #cdf3ea, transparent 60%), var(--latar); }
+img, video { max-width: 100%; height: auto; }
+a { color: var(--magenta); }
+:focus-visible { outline: 3px solid var(--toska); outline-offset: 3px; }
