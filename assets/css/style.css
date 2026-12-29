@@ -21,7 +21,29 @@ main > section { margin-block: 5rem; }
 h1, h2, h3 { font-family: var(--judul); line-height: 1.08; letter-spacing: -.02em; color: var(--tinta); }
 h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); margin: .5em 0 .3em; }
 h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
+.kata { display: inline-block; }
+.reveal .kata { opacity: 0; transform: translateY(.7em) rotate(4deg); transition: .7s cubic-bezier(.2,.8,.2,1); }
+.reveal.tampak .kata { opacity: 1; transform: none; }
+.hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; min-height: 75vh; }
+.hero::after { content: ""; position: absolute; inset: auto 0 -2rem; border-top: 3px dashed var(--magenta); }
+.bingkai { overflow: hidden; border-radius: 45% 45% 1.5rem 1.5rem; box-shadow: 0 30px 60px rgba(14,34,51,.25); }
+.bingkai img { display: block; width: 100%; height: 32rem; object-fit: cover; transform: translateY(var(--geser, 0)) scale(1.2); }
 .tombol { display: inline-block; padding: .85rem 1.7rem; border: 0; border-radius: 3rem; background: var(--magenta); color: #fff; font: 700 1rem var(--font); text-decoration: none; cursor: pointer; transition: transform .2s ease-out; box-shadow: 0 10px 25px rgba(181,69,47,.35); }
+.kisi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.kisi article { position: relative; overflow: hidden; padding: .75rem .75rem 1.25rem; border-radius: 1.5rem; background: var(--tinta); color: #eee9ff; transition: transform .15s ease-out; }
+.kisi article::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,.28), transparent 65%); }
+.kisi article:hover::after { opacity: 1; }
+.kisi img { display: block; border-radius: 1rem; }
+.kisi h3 { color: #fff; margin: 1rem .5rem 0; font-size: 1.4rem; }
+.kisi p { margin: .25rem .5rem; }
+.tumpuk article { position: sticky; top: 6rem; min-height: 17rem; margin-bottom: 3rem; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 2rem; background: var(--magenta); color: #fff; border: 2px dashed rgba(255,255,255,.6); outline: .6rem solid var(--magenta); box-shadow: 0 -12px 30px rgba(14,34,51,.2); }
+.tumpuk article:nth-child(2) { top: 7.5rem; background: var(--tinta); outline-color: var(--tinta); }
+.tumpuk article:nth-child(3) { top: 9rem; background: var(--kunyit); outline-color: var(--kunyit); color: var(--tinta); }
+.tumpuk h3 { color: inherit; font-size: clamp(2rem, 5vw, 3.5rem); margin: 0; }
+.tumpuk p { max-width: 30rem; font-size: 1.15rem; }
+blockquote { margin: 0; font: 500 1.6rem var(--judul); }
+figure { margin: 0; }
+figure img, video { border-radius: 1.5rem; }
 /* Tabel dan formulir */
 .gulir, form { padding: 1.5rem; border-radius: 1.5rem; background: rgba(255,255,255,.7); border: 1px solid #fff; box-shadow: 0 16px 40px rgba(14,34,51,.1); }
 .gulir { overflow-x: auto; }
