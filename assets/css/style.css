@@ -44,6 +44,8 @@ h2 { font-size: clamp(1.8rem, 4vw, 3rem); }
 blockquote { margin: 0; font: 500 1.6rem var(--judul); }
 figure { margin: 0; }
 figure img, video { border-radius: 1.5rem; }
+.filter button { padding: .5rem 1.2rem; border: 1px solid var(--tinta); border-radius: 2rem; background: transparent; color: var(--tinta); font: inherit; }
+.filter [aria-pressed="true"] { background: var(--tinta); color: #fff; }
 /* Tabel dan formulir */
 .gulir, form { padding: 1.5rem; border-radius: 1.5rem; background: rgba(255,255,255,.7); border: 1px solid #fff; box-shadow: 0 16px 40px rgba(14,34,51,.1); }
 .gulir { overflow-x: auto; }
