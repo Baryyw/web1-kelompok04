@@ -1,10 +1,10 @@
 # Pustaka Meratus - Kelompok 04
 
-| Peran | Nama | NIM | Bagian |
+| Peran | Nama | NPM | Bagian |
 |---|---|---|---|
-| A | Akbar | | Beranda, Ringkasan, menu ponsel |
-| B | Nayla | | Tentang, Layanan, Laporan, filter galeri |
-| C | Daffa | | Kontak, Data, validasi |
+| A | Muhammad Akbar | 2510010069 | Beranda, Ringkasan, menu ponsel |
+| B | Nayla Riskahana | 2510010179 | Tentang, Layanan, Laporan, filter galeri |
+| C | Daffa Aufa Faa'iz | 2510010141 | Kontak, Data, validasi |
 
 GitHub Pages: (isi)
 Video: (isi)

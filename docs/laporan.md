@@ -14,11 +14,11 @@ Pencarian dan filter digabung di fungsi tampilkan(). Modal hapus membaca id dari
 ## 5. Pengujian
 (Isi hasil W3C, Lighthouse, Console, keyboard, 375/768/1280.)
 ## 6. Pembagian kerja
-| Peran | Nama | NIM | Bagian |
+| Peran | Nama | NPM | Bagian |
 |---|---|---|---|
-| A | Akbar | | Beranda, Ringkasan, menu ponsel |
-| B | Nayla | | Tentang, Layanan, Laporan, filter galeri |
-| C | Daffa | | Kontak, Data, validasi |
+| A | Muhammad Akbar | 2510010069 | Beranda, Ringkasan, menu ponsel |
+| B | Nayla Riskahana | 2510010179 | Tentang, Layanan, Laporan, filter galeri |
+| C | Daffa Aufa Faa'iz | 2510010141 | Kontak, Data, validasi |
 
 ## 7. Refleksi individu
 (Ditulis masing-masing.)

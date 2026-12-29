@@ -14,11 +14,11 @@ Website: index, tentang, layanan, kontak (saling tertaut). Footer menuju admin/i
 Warna: #0e2233, #b5452f, #f2b134, #0f8b7d, #f5f2fb. Font: Bricolage Grotesque dan system-ui.
 
 ## Peran
-| Peran | Nama | NIM | Bagian |
+| Peran | Nama | NPM | Bagian |
 |---|---|---|---|
-| A | Akbar | | Beranda, Ringkasan, menu ponsel |
-| B | Nayla | | Tentang, Layanan, Laporan, filter galeri |
-| C | Daffa | | Kontak, Data, validasi |
+| A | Muhammad Akbar | 2510010069 | Beranda, Ringkasan, menu ponsel |
+| B | Nayla Riskahana | 2510010179 | Tentang, Layanan, Laporan, filter galeri |
+| C | Daffa Aufa Faa'iz | 2510010141 | Kontak, Data, validasi |
 
 ## Struktur data
 Kolom: nama, buku, tanggal, eksemplar, status (Dipesan, Dipinjam, Dikembalikan, Terlambat).
