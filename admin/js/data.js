@@ -34,6 +34,10 @@ if ($('#jadwal')) {
 if ($('#baris')) {
   const warna = { Dipesan: 'warning', Dipinjam: 'primary', Dikembalikan: 'success', Terlambat: 'danger' };
   let idHapus = null;
+  const toast = (pesan) => {
+    $('#pesan').textContent = pesan;
+    bootstrap.Toast.getOrCreateInstance($('#toast')).show();
+  };
   const tampilkan = () => {
     const kata = $('#cari').value.trim().toLowerCase();
     const status = $('#filter').value;
@@ -55,6 +59,22 @@ if ($('#baris')) {
   };
   $('#cari').addEventListener('input', tampilkan);
   $('#filter').addEventListener('change', tampilkan);
+
+  $('#form-tambah').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const baru = { id: Date.now(), nama: $('#nama').value.trim(), buku: $('#buku').value, tanggal: $('#tanggal').value, eksemplar: Number($('#eksemplar').value), status: 'Dipinjam' };
+    let galat = '';
+    if (!baru.nama || !event.target.checkValidity()) galat = 'Lengkapi semua isian. Jumlah 1 sampai 20.';
+    else if (data.some((d) => d.nama.toLowerCase() === baru.nama.toLowerCase() && d.buku === baru.buku && d.tanggal === baru.tanggal)) galat = 'Data ganda: peminjaman ini sudah ada.';
+    $('#galat').textContent = galat;
+    $('#galat').classList.toggle('d-none', !galat);
+    if (galat) return;
+    data.push(baru);
+    event.target.reset();
+    tampilkan();
+    bootstrap.Modal.getInstance($('#tambah')).hide();
+    toast('Peminjaman ditambahkan.');
+  });
 
   tampilkan();
 }
