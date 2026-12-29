@@ -44,6 +44,20 @@ tombolFilter.forEach((tombol) => tombol.addEventListener('click', () => {
   });
 }));
 
+// Tilt dan spotlight kartu (anggota B)
+document.querySelectorAll('.kisi article').forEach((kartu) => {
+  kartu.addEventListener('pointermove', (e) => {
+    if (!mouse) return;
+    const r = kartu.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    kartu.style.setProperty('--x', x * 100 + '%');
+    kartu.style.setProperty('--y', y * 100 + '%');
+    if (gerak) kartu.style.transform = `perspective(800px) rotateX(${(0.5 - y) * 10}deg) rotateY(${(x - 0.5) * 10}deg)`;
+  });
+  kartu.addEventListener('pointerleave', () => { kartu.style.transform = ''; });
+});
+
 // Validasi formulir (anggota C)
 const formulir = document.querySelector('#formulir');
 if (formulir) {
