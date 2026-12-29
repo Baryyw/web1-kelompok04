@@ -20,3 +20,31 @@ function buat(tag, teks, kelas = '') {
   return el;
 }
 
+// Halaman data (anggota C)
+if ($('#baris')) {
+  const warna = { Dipesan: 'warning', Dipinjam: 'primary', Dikembalikan: 'success', Terlambat: 'danger' };
+  let idHapus = null;
+  const tampilkan = () => {
+    const kata = $('#cari').value.trim().toLowerCase();
+    const status = $('#filter').value;
+    const hasil = data.filter((d) => `${d.nama} ${d.buku}`.toLowerCase().includes(kata) && (!status || d.status === status));
+    $('#baris').replaceChildren(...hasil.map((d) => {
+      const tr = document.createElement('tr');
+      [d.nama, d.buku, d.tanggal, d.eksemplar].forEach((v) => tr.append(buat('td', v)));
+      const sel = document.createElement('td');
+      sel.append(buat('span', d.status, 'badge text-bg-' + warna[d.status]));
+      const aksi = document.createElement('td');
+      const tombol = buat('button', 'Hapus', 'btn btn-sm btn-outline-danger');
+      tombol.type = 'button';
+      Object.assign(tombol.dataset, { bsToggle: 'modal', bsTarget: '#hapus', id: d.id });
+      aksi.append(tombol);
+      tr.append(sel, aksi);
+      return tr;
+    }));
+    $('#jumlah').textContent = `${hasil.length} hasil`;
+  };
+  $('#cari').addEventListener('input', tampilkan);
+  $('#filter').addEventListener('change', tampilkan);
+
+  tampilkan();
+}
