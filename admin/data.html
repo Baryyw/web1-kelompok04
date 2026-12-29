@@ -48,6 +48,10 @@
 <p id="jumlah" aria-live="polite"></p>
 <div class="table-responsive"><table class="table table-striped align-middle"><caption>Daftar peminjaman buku (data fiktif)</caption>
 <thead><tr><th scope="col">Nama</th><th scope="col">Buku</th><th scope="col">Tanggal</th><th scope="col">Eksemplar</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead><tbody id="baris"></tbody></table></div>
+<div class="modal fade" id="tambah" tabindex="-1" aria-labelledby="j-tambah" aria-hidden="true"><div class="modal-dialog"><div class="modal-content">
+<div class="modal-header"><h2 class="modal-title h5" id="j-tambah">Tambah peminjaman</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+<div class="modal-body"><div class="alert alert-danger d-none" role="alert" id="galat"></div><form id="form-tambah" novalidate><label class="form-label" for="nama">Nama</label><input class="form-control mb-2" id="nama" type="text" required ><label class="form-label" for="buku">Buku</label><select class="form-select mb-2" id="buku"><option>Pemrograman Web</option><option>Pemrograman</option><option>Basis Data</option></select><label class="form-label" for="tanggal">Tanggal</label><input class="form-control mb-2" id="tanggal" type="date" required ><label class="form-label" for="eksemplar">Jumlah eksemplar</label><input class="form-control mb-2" id="eksemplar" type="number" required min="1" max="20"></form></div><div class="modal-footer"><button class="btn btn-primary" type="submit" form="form-tambah">Simpan</button></div></div></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div class="toast" id="toast" role="status"><div class="toast-body" id="pesan"></div></div></div>
       </main>
     </div>
   </div>
