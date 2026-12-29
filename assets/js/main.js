@@ -1,3 +1,40 @@
+// Menu ponsel (anggota A)
+const tombolMenu = document.querySelector('#tombol-menu');
+tombolMenu.addEventListener('click', () => {
+  const buka = document.querySelector('#menu').classList.toggle('buka');
+  tombolMenu.setAttribute('aria-expanded', buka);
+});
+
+const gerak = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mouse = window.matchMedia('(pointer: fine)').matches;
+
+// Text reveal (anggota A)
+if (gerak) {
+  const pengamat = new IntersectionObserver((daftar) => daftar.forEach((e) => {
+    if (e.isIntersecting) e.target.classList.add('tampak');
+  }));
+  document.querySelectorAll('h1, h2').forEach((judul) => {
+    const kata = judul.textContent.split(' ').map((teks, i) => {
+      const span = document.createElement('span');
+      span.className = 'kata';
+      span.textContent = teks;
+      span.style.transitionDelay = i * 70 + 'ms';
+      return span;
+    });
+    judul.replaceChildren(...kata.flatMap((s) => [s, ' ']));
+    judul.classList.add('reveal');
+    pengamat.observe(judul);
+  });
+}
+
+// Parallax gambar hero (anggota A)
+const bingkai = document.querySelector('.bingkai img');
+if (bingkai && gerak) {
+  window.addEventListener('scroll', () => {
+    bingkai.style.setProperty('--geser', Math.min(window.scrollY * 0.08, 40) + 'px');
+  }, { passive: true });
+}
+
 // Validasi formulir (anggota C)
 const formulir = document.querySelector('#formulir');
 if (formulir) {
