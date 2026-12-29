@@ -20,6 +20,16 @@ function buat(tag, teks, kelas = '') {
   return el;
 }
 
+// Ringkasan (anggota A)
+if ($('#jadwal')) {
+  $('#s-total').textContent = data.length;
+  $('#s-eksemplar').textContent = data.reduce((n, d) => n + d.eksemplar, 0);
+  $('#s-tunggu').textContent = data.filter((d) => d.status === 'Terlambat').length;
+  data.filter((d) => d.status === 'Dipinjam')
+    .sort((a, b) => a.tanggal.localeCompare(b.tanggal))
+    .forEach((d) => $('#jadwal').append(buat('li', `${d.tanggal}: ${d.buku}, ${d.nama}`, 'list-group-item')));
+}
+
 // Halaman data (anggota C)
 if ($('#baris')) {
   const warna = { Dipesan: 'warning', Dipinjam: 'primary', Dikembalikan: 'success', Terlambat: 'danger' };
