@@ -73,9 +73,21 @@ th, td { padding: .8rem; border-bottom: 1px dashed #a79cc4; text-align: left; }
 form { display: flex; flex-direction: column; max-width: 34rem; }
 input, select { padding: .75rem 1rem; border: 1px solid #776c99; border-radius: .8rem; background: #fff; font: inherit; }
 .galat { min-height: 1.6rem; color: #a00020; }
+body > footer { margin-top: 4rem; padding: 2.5rem 1rem; text-align: center; background: var(--tinta); color: #eee9ff; }
+body > footer a { color: var(--kunyit); }
 #tombol-menu { position: relative; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--tinta); color: #fff; font-size: 0; }
 #tombol-menu::before, #tombol-menu::after { content: ""; position: absolute; left: .75rem; top: calc(50% - 1px); width: 1.25rem; height: 2px; background: currentColor; transition: rotate .25s; }
 #tombol-menu::before { box-shadow: 0 -6px currentColor, 0 6px currentColor; }
 #tombol-menu::after { opacity: 0; }
 #tombol-menu[aria-expanded="true"]::before { box-shadow: none; rotate: 45deg; }
 #tombol-menu[aria-expanded="true"]::after { opacity: 1; rotate: -45deg; }
+/* Responsif */
+@media (max-width: 900px) { .kisi { grid-template-columns: 1fr 1fr; } .hero + section .kisi { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .kisi { grid-template-columns: 1fr; }
+  #tombol-menu { display: block; }
+  nav { width: 100%; }
+  nav ul { display: none; flex-direction: column; }
+  nav ul.buka { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; transition: none; } .reveal .kata { opacity: 1; transform: none; } .bingkai img { transform: none; } }
