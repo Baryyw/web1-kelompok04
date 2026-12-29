@@ -95,5 +95,17 @@ if ($('#baris')) {
     toast('Peminjaman ditambahkan.');
   });
 
+  $('#hapus').addEventListener('show.bs.modal', (event) => {
+    idHapus = Number(event.relatedTarget.dataset.id);
+    const d = data.find((x) => x.id === idHapus);
+    $('#teks-hapus').textContent = `Hapus peminjaman ${d.nama} (${d.buku})?`;
+  });
+  $('#ya-hapus').addEventListener('click', () => {
+    data = data.filter((d) => d.id !== idHapus);
+    tampilkan();
+    bootstrap.Modal.getInstance($('#hapus')).hide();
+    toast('Peminjaman dihapus.');
+  });
+  $('#hapus').addEventListener('hidden.bs.modal', () => $('#buka-tambah').focus());
   tampilkan();
 }
