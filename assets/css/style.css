@@ -46,6 +46,25 @@ figure { margin: 0; }
 figure img, video { border-radius: 1.5rem; }
 .filter button { padding: .5rem 1.2rem; border: 1px solid var(--tinta); border-radius: 2rem; background: transparent; color: var(--tinta); font: inherit; }
 .filter [aria-pressed="true"] { background: var(--tinta); color: #fff; }
+/* Tata letak editorial */
+body { overflow-x: clip; }
+.hero { display: flex; align-items: flex-end; min-height: 88vh; margin: -5.5rem calc(50% - 50vw) 0; padding: 8rem max(1rem, 50vw - 33rem) 3rem; isolation: isolate; }
+.hero::after { display: none; }
+.bingkai { position: absolute; inset: 0; z-index: -1; border-radius: 0 0 3rem 3rem; box-shadow: none; }
+.bingkai img { height: 100%; }
+.hero > div:first-child { max-width: 46rem; padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 2rem; color: #fff; background: rgba(14,34,51,.62); backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%); border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+.hero h1 { color: #fff; margin-top: 0; }
+.kisi article { padding: 0; min-height: 22rem; border-radius: 2rem 2rem 2rem .25rem; }
+.kisi article img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; object-fit: cover; transition: scale .6s; }
+.kisi article:hover img { scale: 1.08; }
+.kisi article::before { content: ""; position: absolute; inset: 35% 0 0; z-index: 1; background: linear-gradient(transparent, rgba(15,8,35,.92)); }
+.kisi h3, .kisi p { position: absolute; z-index: 2; left: 1rem; right: 1rem; margin: 0; }
+.kisi h3 { bottom: 3.2rem; font-size: 1.8rem; }
+.kisi p { bottom: 1.2rem; }
+.hero + section .kisi { grid-template-columns: 1.5fr 1fr; }
+.hero + section .kisi article { min-height: 17rem; }
+.hero + section .kisi article:first-child { grid-row: span 2; }
+blockquote { padding-left: 1.5rem; border-left: .5rem solid var(--kunyit); font-size: clamp(1.6rem, 4vw, 2.8rem); }
 /* Tabel dan formulir */
 .gulir, form { padding: 1.5rem; border-radius: 1.5rem; background: rgba(255,255,255,.7); border: 1px solid #fff; box-shadow: 0 16px 40px rgba(14,34,51,.1); }
 .gulir { overflow-x: auto; }
