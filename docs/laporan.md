@@ -23,6 +23,6 @@ Pencarian dan filter digabung di fungsi tampilkan(). Modal hapus membaca id dari
 ## 7. Refleksi individu
 (Ditulis masing-masing.)
 ## 8. Penggunaan AI
-Claude dipakai untuk menyusun kode, aset, dan draf dokumen. (Tulis perubahan yang kelompok lakukan.)
+ 
 ## 9. Sumber
 Dokumentasi Bootstrap 5.3 dan MDN.
